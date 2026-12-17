@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>הצ'אטים שלי</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 32px 24px;
+    font-family: -apple-system, "Heebo", Arial, sans-serif;
+    background: linear-gradient(160deg, #f4f7ff 0%, #e8eeff 100%);
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  h1 { margin: 0 0 8px; font-size: 30px; color: #253858; font-weight: 700; }
+  .room {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 560px;
+    padding: 26px 30px;
+    border-radius: 20px;
+    background: #fff;
+    color: #172b4d;
+    font-size: 26px;
+    font-weight: 600;
+    border: 2px solid transparent;
+    box-shadow: 0 3px 14px rgba(23,43,77,.12);
+    cursor: pointer;
+    font-family: inherit;
+    text-align: right;
+  }
+  .room:active { transform: scale(.97); border-color: #4c8bf5; }
+  .dot {
+    width: 46px; height: 46px; flex: 0 0 46px;
+    border-radius: 50%;
+    background: #4c8bf5; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .c2 { background: #34a853; }
+  .c3 { background: #fbbc05; }
+  .c4 { background: #ea4335; }
+  footer { margin-top: 10px; font-size: 12px; color: #97a0af; }
+  #opening {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(244,247,255,.96);
+    align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 600; color: #253858;
+    z-index: 10;
+  }
+  #opening.show { display: flex; }
+  /* אם Custom CSS חל גם על הדף הזה (Matched URLs = *),
+     מבטלים כאן את הכיסוי הלבן ואת סימון הגרסה של chat.css.
+     :root נותן ספציפיות גבוהה יותר, כך שהכלל הזה גובר. */
+  html:root::before, html:root::after { display: none !important; }
+</style>
+</head>
+<body>
+
+  <h1>הצ'אטים שלי</h1>
+
+  <!-- ============================================================
+       להוספת חדר: העתק שורת <button> שלמה והחלף את המזהה ואת השם.
+       שים לב: data-id מכיל רק את המזהה, בלי כתובת מלאה.
+       ============================================================ -->
+
+  <button class="room" data-id="AAAA33X-eqo">
+    <span class="dot">1</span><span>צאנסיות צוחקות</span>
+  </button>
+
+  <button class="room" data-id="AAAAMlm4mFI">
+    <span class="dot c2">2</span><span>כיתה י״ב</span>
+  </button>
+
+  <button class="room" data-id="AAAAT8qCwG8">
+    <span class="dot c3">3</span><span>גליגליות</span>
+  </button>
+
+  <footer>menu v37</footer>
+
+  <div id="opening">פותח...</div>
+
+<script>
+/* ============================================================
+   למה JavaScript ולא <a href>?
+
+   iOS משתמש ב-Universal Links: הדומיינים של גוגל רשומים על
+   אפליקציות Gmail ו-Google Chat, ולכן ניווט שנובע מלחיצה של
+   המשתמש קופץ החוצה לאפליקציה במקום להישאר בקיוסק.
+
+   ב-v12 ניווטנו מיד בתוך הלחיצה, ו-iOS עדיין זיהה את זה
+   כלחיצה של משתמש. ב-v13 אנחנו ממתינים קצת יותר משנייה לפני
+   הניווט: אחרי הזמן הזה הדפדפן כבר לא מקשר את הניווט ללחיצה,
+   ולכן הדף אמור להיטען בתוך הקיוסק.
+
+   ב-v18 הולכים ישירות לכתובת הסופית ב-mail.google.com/chat.
+   הכתובת הקודמת (chat.google.com) עברה הפניה, ובדרך הלך לאיבוד
+   החלק שאחרי ה-# — ולכן נפתח דף הבית של צ'אט ולא החדר.
+
+   אפשר גם לפתוח חדר ישירות בכתובת: menu.html?room=<מזהה>
+   (שימושי לכפתורים שמוגדרים באפליקציית הקיוסק עצמה).
+   ============================================================ */
+var DELAY_MS = 1200;
+
+function openRoom(id) {
+  document.getElementById('opening').className = 'show';
+  setTimeout(function () {
+    window.location.replace('https://mail.google.com/chat/u/0/#chat/space/' + id);
+  }, DELAY_MS);
+}
+
+document.querySelectorAll('.room').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    openRoom(btn.getAttribute('data-id'));
+  });
+});
+
+var m = /[?&]room=([A-Za-z0-9_-]+)/.exec(window.location.search);
+if (m) {
+  openRoom(m[1]);
+} else {
+  // v28: פותחים מיד את החדר הראשון. משם עוברים בין הצאטים ברשימה בצד.
+  var first = document.querySelector('.room');
+  if (first) { openRoom(first.getAttribute('data-id')); }
+}
+</script>
+
+</body>
+</html>
