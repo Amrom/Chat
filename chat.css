@@ -15,7 +15,7 @@
    מ-v19 על html ולא על body: בדף של גוגל ה-body "כולא"
    אלמנטים קבועים, ולכן הסימון והכיסוי לא הופיעו. */
 html::before {
-  content: "v38" !important;
+  content: "v39" !important;
   position: fixed !important;
   bottom: 2px !important;
   left: 2px !important;
@@ -295,7 +295,14 @@ a[data-tooltip*="view details"],
    החלקים (צאטים אישיים, מרחבים). במקומו מסתירים את כל חלק
    האפליקציות: מיכל שמכיל את הקישור לחיפוש אפליקציות ולא מכיל אף
    צאט. מיכל גדול יותר מכיל גם צאטים, ולכן לא נתפס. */
-div:has(.tUXrCe):not(:has([data-group-id])) {
+/* v39: הכלל של v36 הסתיר בטעות גם את שורות המרחבים, כי גם בהן יש
+   רכיב עם השם הפנימי הזה. עכשיו מסתירים רק מיכל שיש בו כותרת של חלק
+   (jsname=tfhEld), ואין בו אף צאט. כך נעלמים חלק האפליקציות וחלק
+   קיצורי הדרך, כולל הכותרות שלהם, וחלקי הצאטים נשארים. */
+div:has([jsname="tfhEld"]):has(.tUXrCe):not(:has([data-group-id])) {
+  display: none !important;
+}
+div:has([jsname="tfhEld"]):has([aria-label^="קיצור דרך"]):not(:has([data-group-id])) {
   display: none !important;
 }
 
@@ -309,6 +316,7 @@ div:has(.tUXrCe):not(:has([data-group-id])) {
      yFHpC  אביטל גורודצקי
      gC9U  רחלי הבלין
      DPwAAAA  ברטלר
+     2woWTg   עמרם
      w3Pm8  שולמית פת
      4Jh4Us  Chany Fisch
      jm9_6s  מירי טגר
@@ -321,12 +329,12 @@ div:has(.tUXrCe):not(:has([data-group-id])) {
 /* v35: אצל שיחות פרטיות המזהה יושב על המיכל של השורה (מעל role=link),
    ולא בתוכה, ולכן מסתירים את המיכל עצמו, רק בתוך רשימה (role=list)
    כדי לא לגעת בחלון של שיחה פתוחה. */
-[role="list"] [data-group-id^="dm/"]:not([data-group-id*="soz4S"]):not([data-group-id*="9G4Gz"]):not([data-group-id*="mn48DE"]):not([data-group-id*="yFHpC"]):not([data-group-id*="gC9U"]):not([data-group-id*="DPwAAAA"]):not([data-group-id*="w3Pm8"]):not([data-group-id*="4Jh4Us"]):not([data-group-id*="jm9_6s"]):not([data-group-id*="vfD8iU"]):not([data-group-id*="YXkCw"]):not([data-group-id*="6BeNh"]):not([data-group-id*="gmwvsE"]) {
+[role="list"] [data-group-id^="dm/"]:not([data-group-id*="soz4S"]):not([data-group-id*="9G4Gz"]):not([data-group-id*="mn48DE"]):not([data-group-id*="yFHpC"]):not([data-group-id*="gC9U"]):not([data-group-id*="DPwAAAA"]):not([data-group-id*="w3Pm8"]):not([data-group-id*="4Jh4Us"]):not([data-group-id*="jm9_6s"]):not([data-group-id*="vfD8iU"]):not([data-group-id*="YXkCw"]):not([data-group-id*="6BeNh"]):not([data-group-id*="gmwvsE"]):not([data-group-id*="2woWTg"]) {
   display: none !important;
 }
 
 /* הכלל הקודם נשאר למקרה שגוגל ישנו את המבנה */
-[role="link"]:has([data-group-id^="dm/"]:not([data-group-id*="soz4S"]):not([data-group-id*="9G4Gz"]):not([data-group-id*="mn48DE"]):not([data-group-id*="yFHpC"]):not([data-group-id*="gC9U"]):not([data-group-id*="DPwAAAA"]):not([data-group-id*="w3Pm8"]):not([data-group-id*="4Jh4Us"]):not([data-group-id*="jm9_6s"]):not([data-group-id*="vfD8iU"]):not([data-group-id*="YXkCw"]):not([data-group-id*="6BeNh"]):not([data-group-id*="gmwvsE"])) {
+[role="link"]:has([data-group-id^="dm/"]:not([data-group-id*="soz4S"]):not([data-group-id*="9G4Gz"]):not([data-group-id*="mn48DE"]):not([data-group-id*="yFHpC"]):not([data-group-id*="gC9U"]):not([data-group-id*="DPwAAAA"]):not([data-group-id*="w3Pm8"]):not([data-group-id*="4Jh4Us"]):not([data-group-id*="jm9_6s"]):not([data-group-id*="vfD8iU"]):not([data-group-id*="YXkCw"]):not([data-group-id*="6BeNh"]):not([data-group-id*="gmwvsE"]):not([data-group-id*="2woWTg"])) {
   display: none !important;
 }
 
