@@ -15,7 +15,7 @@
    מ-v19 על html ולא על body: בדף של גוגל ה-body "כולא"
    אלמנטים קבועים, ולכן הסימון והכיסוי לא הופיעו. */
 html::before {
-  content: "v39" !important;
+  content: "v40" !important;
   position: fixed !important;
   bottom: 2px !important;
   left: 2px !important;
@@ -262,7 +262,7 @@ a[data-tooltip*="view details"],
    ההשוואה היא ^= (מתחיל ב) כי בתוך כל שורה יש עוד רכיב שהמזהה
    שלו ארוך יותר (v32).
    להוספת שיחה פרטית: להוסיף :not(...) לשורה של dm. */
-[data-group-id^="space/"]:not([data-group-id^="space/AAAA33X-eqo"]):not([data-group-id^="space/AAAAMlm4mFI"]):not([data-group-id^="space/AAAAT8qCwG8"]):not([data-group-id^="space/AAQASsKPa5E"]):not([data-group-id^="space/AAQAE-N24zU"]),
+[data-group-id^="space/"]:not([data-group-id^="space/AAAA33X-eqo"]):not([data-group-id^="space/AAAAMlm4mFI"]):not([data-group-id^="space/AAAAT8qCwG8"]):not([data-group-id^="space/AAQASsKPa5E"]):not([data-group-id^="space/AAQAE-N24zU"]):not([data-group-id^="space/AAAA-MAxv24"]),
 [role="navigation"] [data-group-id^="dm/"] {
   display: none !important;
 }
@@ -271,7 +271,7 @@ a[data-tooltip*="view details"],
    ב-v29 התברר שהמזהה יושב רק על השם בתוך השורה, והשורה עצמה
    היא role=link. לכן מסתירים את כל השורה שמכילה צאט לא מאושר.
    כל כלל בנפרד: אם הדפדפן לא מכיר :has, רק הכלל הזה נופל. */
-[role="link"]:has([data-group-id^="space/"]:not([data-group-id^="space/AAAA33X-eqo"]):not([data-group-id^="space/AAAAMlm4mFI"]):not([data-group-id^="space/AAAAT8qCwG8"]):not([data-group-id^="space/AAQASsKPa5E"]):not([data-group-id^="space/AAQAE-N24zU"])) {
+[role="link"]:has([data-group-id^="space/"]:not([data-group-id^="space/AAAA33X-eqo"]):not([data-group-id^="space/AAAAMlm4mFI"]):not([data-group-id^="space/AAAAT8qCwG8"]):not([data-group-id^="space/AAQASsKPa5E"]):not([data-group-id^="space/AAQAE-N24zU"]):not([data-group-id^="space/AAAA-MAxv24"])) {
   display: none !important;
 }
 
