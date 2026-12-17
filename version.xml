@@ -1,5 +1,5 @@
 <dict>
-    <key>version</key><integer>29</integer>
-    <key>zip</key><string>https://amrom.github.io/Chat/kiosk.zip?v=29</string>
+    <key>version</key><integer>30</integer>
+    <key>zip</key><string>https://amrom.github.io/Chat/kiosk.zip?v=30</string>
     <key>clear-previous-content</key><true/>
 </dict>
