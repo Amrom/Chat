@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+   <key>kioskSettings_v2</key>
+   <array>
+      <dict>
+         <!-- Allowed Domains: only Google Chat and the Google services it needs to load.
+              No bare google.com: that would open Google Search too.
+              Separate entries with semicolons. -->
+         <key>kp_allowedDomains</key>
+         <string>mail.google.com;chat.google.com;accounts.google.com;gstatic.com;googleapis.com;clients6.google.com;apis.google.com;googleusercontent.com</string>
+      </dict>
+   </array>
+</dict>
+</plist>
